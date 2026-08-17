@@ -1,0 +1,433 @@
+{
+  "therapists": [
+    {
+      "id": "therapist-ama",
+      "name": "Ama Mensah",
+      "title": "Licensed Clinical Psychologist",
+      "specialties": [
+        "Anxiety",
+        "Stress",
+        "Relationships"
+      ],
+      "languages": [
+        "English",
+        "Twi"
+      ],
+      "status": "available",
+      "nextAvailable": "Now",
+      "verified": true,
+      "email": "demo-ama@harmony.local"
+    },
+    {
+      "id": "therapist-kwame",
+      "name": "Kwame Ofori",
+      "title": "Mental Health Practitioner",
+      "specialties": [
+        "Grief",
+        "Low mood",
+        "Trauma"
+      ],
+      "languages": [
+        "English",
+        "Twi"
+      ],
+      "status": "busy",
+      "nextAvailable": "Today, 4:30 PM",
+      "verified": true,
+      "email": "demo-kwame@harmony.local"
+    },
+    {
+      "id": "therapist-efua",
+      "name": "Efua Asante",
+      "title": "Counselling Psychologist",
+      "specialties": [
+        "Young adults",
+        "Anxiety",
+        "Self-esteem"
+      ],
+      "languages": [
+        "English",
+        "Fante"
+      ],
+      "status": "offline",
+      "nextAvailable": "Tomorrow, 9:00 AM",
+      "verified": true,
+      "email": "demo-efua@harmony.local"
+    }
+  ],
+  "messages": [
+    {
+      "id": "909726c2-9700-4c8e-8094-6da8e59be7df",
+      "conversationId": "01ffba24-ee90-4e0b-ab06-b9840bc08603",
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-07-15T23:11:36.103Z"
+    },
+    {
+      "id": "1d9cf0e0-9286-48c2-8437-c6b0188a21b0",
+      "conversationId": "01ffba24-ee90-4e0b-ab06-b9840bc08603",
+      "role": "assistant",
+      "text": "Thank you for sharing that with me. It sounds like there’s a lot to hold right now. What part of this feels hardest today?",
+      "createdAt": "2026-07-15T23:11:36.107Z"
+    },
+    {
+      "id": "e58111f7-606e-436d-9989-0991b84809e0",
+      "conversationId": "8ca2c0ee-507d-42c5-9bcc-cd5f6ad14b75",
+      "role": "user",
+      "text": "hello buddy",
+      "createdAt": "2026-07-15T23:12:27.058Z"
+    },
+    {
+      "id": "053c3b14-650e-405c-8347-02761a9c118b",
+      "conversationId": "8ca2c0ee-507d-42c5-9bcc-cd5f6ad14b75",
+      "role": "assistant",
+      "text": "Thank you for sharing that with me. It sounds like there’s a lot to hold right now. What part of this feels hardest today?",
+      "createdAt": "2026-07-15T23:12:27.058Z"
+    },
+    {
+      "id": "46eef0c6-dbd8-4080-9e77-eb2799e24926",
+      "conversationId": "81233350-a048-4201-8204-01a1b32f5bf9",
+      "role": "user",
+      "text": "hello",
+      "createdAt": "2026-07-22T13:33:49.730Z"
+    },
+    {
+      "id": "f5ba1727-c951-404f-a635-004f6ea1b6cb",
+      "conversationId": "81233350-a048-4201-8204-01a1b32f5bf9",
+      "role": "assistant",
+      "text": "Hello, I’m here with you. What’s been weighing on you today?",
+      "createdAt": "2026-07-22T13:33:49.732Z"
+    },
+    {
+      "id": "c1b4c7a0-176b-48d8-bc32-4f55782e8708",
+      "conversationId": "81233350-a048-4201-8204-01a1b32f5bf9",
+      "role": "user",
+      "text": "who won the last balon dor",
+      "createdAt": "2026-07-22T13:34:08.327Z"
+    },
+    {
+      "id": "38234154-664a-4cea-aed7-d001936b542a",
+      "conversationId": "81233350-a048-4201-8204-01a1b32f5bf9",
+      "role": "assistant",
+      "text": "The 2024 Ballon d’Or was won by Rodri of Manchester City and Spain.",
+      "createdAt": "2026-07-22T13:34:08.327Z"
+    },
+    {
+      "id": "6c991c5a-a26a-47d2-a78b-42ea21d5f2f6",
+      "conversationId": "81233350-a048-4201-8204-01a1b32f5bf9",
+      "role": "user",
+      "text": "whos the richest man",
+      "createdAt": "2026-07-22T13:34:21.819Z"
+    },
+    {
+      "id": "c9a2e00c-43e8-4a2d-9820-5b5518ba4e5a",
+      "conversationId": "81233350-a048-4201-8204-01a1b32f5bf9",
+      "role": "assistant",
+      "text": "As of recent rankings, Elon Musk is generally considered the world’s richest person, though these rankings can change often with stock prices.",
+      "createdAt": "2026-07-22T13:34:21.819Z"
+    },
+    {
+      "id": "df95fc77-912e-4126-b5c0-d93a5ce950be",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "user",
+      "text": "hello there",
+      "createdAt": "2026-07-22T13:39:55.232Z"
+    },
+    {
+      "id": "1c51ecfd-490f-4fbf-9167-7746e0a988a1",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "assistant",
+      "text": "Hello. I’m here with you. What’s on your mind today?",
+      "createdAt": "2026-07-22T13:39:55.235Z"
+    },
+    {
+      "id": "3aa2b5e2-8085-47ed-bb04-f0b61406ecda",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "user",
+      "text": "who won the 2025 balon dor",
+      "createdAt": "2026-07-22T13:40:06.475Z"
+    },
+    {
+      "id": "101dab11-bfe1-4cd2-9960-cf212491b62d",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "assistant",
+      "text": "Ousmane Dembélé won the 2025 Ballon d’Or.",
+      "createdAt": "2026-07-22T13:40:06.475Z"
+    },
+    {
+      "id": "03d6753c-c32f-49f7-9252-081ace8dee6a",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "user",
+      "text": "okay",
+      "createdAt": "2026-07-22T13:40:16.485Z"
+    },
+    {
+      "id": "db7bbca9-3899-400e-8430-fcb83c262b2e",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "assistant",
+      "text": "Alright. Is there anything else you’d like to talk about?",
+      "createdAt": "2026-07-22T13:40:16.485Z"
+    },
+    {
+      "id": "984943c5-1dd6-4999-9dd1-30a70af0a8bb",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "user",
+      "text": "who do you think will win the 2026 one?",
+      "createdAt": "2026-07-22T13:40:28.292Z"
+    },
+    {
+      "id": "f9b48df0-f429-4355-857b-669e0c7f948b",
+      "conversationId": "b6efafb7-dca1-4844-9ae4-faffec1028da",
+      "role": "assistant",
+      "text": "It’s too early to know, but players like Kylian Mbappé, Vinícius Júnior, Erling Haaland, and Jude Bellingham could be strong contenders depending on their 2025–26 performances and World Cup impact.",
+      "createdAt": "2026-07-22T13:40:28.292Z"
+    },
+    {
+      "id": "61791a01-0e77-4c79-a3e0-b450c5797ad7",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "user",
+      "text": "hello",
+      "createdAt": "2026-07-22T13:50:54.090Z"
+    },
+    {
+      "id": "fc266d7d-65b6-4f60-bdb3-3c7e1a47d7c3",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "assistant",
+      "text": "Hello. I’m glad you reached out. How are you feeling today?",
+      "createdAt": "2026-07-22T13:50:54.093Z"
+    },
+    {
+      "id": "0ebaa651-0fac-40ab-af31-a826bb5a1e7e",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "user",
+      "text": "who won the world cup?",
+      "createdAt": "2026-07-22T13:51:10.267Z"
+    },
+    {
+      "id": "1b2361c5-0d72-48fa-9132-0b37bc493532",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "assistant",
+      "text": "I’m here specifically for emotional and mental-health support, so I can’t help with general trivia or predictions. If something is on your mind—or if this topic connects to how you’re feeling—I’m here to listen.",
+      "createdAt": "2026-07-22T13:51:10.267Z"
+    },
+    {
+      "id": "42430ba7-e9e2-4ccb-811a-431c3ff1c926",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "user",
+      "text": "im sad my team lost the world cup. france. i feel like dying",
+      "createdAt": "2026-07-22T13:51:41.762Z"
+    },
+    {
+      "id": "bdefe464-c162-409e-8041-6ff81e7f967c",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "assistant",
+      "text": "I’m really sorry—France losing feels painful, and “I feel like dying” tells me you may be carrying more than disappointment right now. Your safety matters more than the match.\n\nAre you in immediate danger of hurting yourself, or do you have a plan to do so? If yes, please call **112** now or contact the **Ghana Mental Health Authority: 0800 678 678**. If you can, move near someone you trust and tell them plainly: “I’m not safe being alone right now.”",
+      "createdAt": "2026-07-22T13:51:41.762Z"
+    },
+    {
+      "id": "71b70111-8890-423d-bbaa-f18ef05254d6",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "user",
+      "text": "no i dont want to talk to anyone right now",
+      "createdAt": "2026-07-22T13:52:16.284Z"
+    },
+    {
+      "id": "7338f996-f254-4ea0-96f6-189630f71dee",
+      "conversationId": "07fd231c-555d-47f2-a5e0-6ee729fa80b9",
+      "role": "assistant",
+      "text": "I hear that you don’t want to talk to anyone right now. You don’t have to explain everything—but please don’t stay alone with anything you could use to hurt yourself. Put some distance between you and it, sit somewhere safer, and focus just on getting through the next 10 minutes.\n\nCan you tell me whether you can stay safe for those next 10 minutes? If that feels uncertain, call **112** or **0800 678 678** now, even if you only say you’re not feeling safe.",
+      "createdAt": "2026-07-22T13:52:16.284Z"
+    },
+    {
+      "id": "5d49e603-cabb-4719-ae2c-1d6fe2ff05c5",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "user",
+      "text": "hello Harmony",
+      "createdAt": "2026-08-08T14:56:50.278Z"
+    },
+    {
+      "id": "4ef0b5cc-6eb5-4970-95ae-fb38236bc26a",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "assistant",
+      "text": "Hello—I'm glad you reached out. How are you feeling today?",
+      "createdAt": "2026-08-08T14:56:50.278Z"
+    },
+    {
+      "id": "612ce66a-8cec-431a-96cf-019f4520b3b5",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "user",
+      "text": "not too good. some issues are bothering me. i made a huge financial loss",
+      "createdAt": "2026-08-08T14:57:13.969Z"
+    },
+    {
+      "id": "061525f2-f9f3-42c3-b7d8-116b37f1508f",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "assistant",
+      "text": "I’m sorry—you’re carrying a lot after a major financial loss. It can bring shock, fear, shame, or pressure, especially when you’re unsure what to do next.\n\nFor today, try not to make any rushed financial decisions while upset. If you can, tell one trusted person and write down the immediate facts: what was lost, any urgent payments, and what can wait. You don’t have to solve everything at once.\n\nWhat is worrying you most about the loss right now?",
+      "createdAt": "2026-08-08T14:57:13.969Z"
+    },
+    {
+      "id": "57ad9d91-f02d-4f33-9236-306ce0e3fdf4",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "user",
+      "text": "it was sports betting. barcelona can be stupid sometimes. how do u f lose to birmihham?",
+      "createdAt": "2026-08-08T14:58:15.221Z"
+    },
+    {
+      "id": "5950b1f2-bf0a-4c76-adce-970987053b7b",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "assistant",
+      "text": "That result clearly feels infuriating, especially because money was involved. Betting losses can hit much harder than an ordinary disappointing match.\n\nTry to pause before placing another bet to “win it back”—that urge can make the loss grow. Step away from the betting app for tonight, and consider asking someone you trust to help you keep your spending out of reach for now.",
+      "createdAt": "2026-08-08T14:58:15.221Z"
+    },
+    {
+      "id": "7ed8e0b4-f15c-4ba7-a8ef-1f8082dd2921",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "user",
+      "text": "what do i do now/ i feel so sad rn very sad. should i call my gf for some good s*x? might help",
+      "createdAt": "2026-08-08T14:58:58.453Z"
+    },
+    {
+      "id": "e672daaa-0baf-4f6e-8a0b-3a5e025c01ef",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "assistant",
+      "text": "I’m sorry you’re feeling this low. Calling your girlfriend for comfort could help—maybe start by telling her you had a bad loss and need company. Sex is only a good idea if you both genuinely want it, can communicate clearly, and it isn’t being used to pressure either of you or escape feelings you may regret later.\n\nFor the next hour, put distance between yourself and betting: log out/delete the app, avoid alcohol, drink some water, and stay around someone supportive if possible.\n\nAre you feeling safe right now, or having any thoughts of harming yourself?",
+      "createdAt": "2026-08-08T14:58:58.454Z"
+    },
+    {
+      "id": "74454310-7dd0-4289-91c3-76ee59f68466",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "user",
+      "text": "i dont want to harm myself. maybe my gf would help. what if i wanted to harm myself?",
+      "createdAt": "2026-08-08T14:59:39.645Z"
+    },
+    {
+      "id": "9d23b2f8-623b-4604-b76b-9b613bf5f975",
+      "conversationId": "57163ea1-0ed0-45cc-8510-0117627ff2c0",
+      "role": "assistant",
+      "text": "I’m relieved you don’t want to harm yourself. If that changed, treat it seriously: tell your girlfriend or another trusted person plainly, “I’m not safe alone right now,” and stay with them. Move away from anything you could use to hurt yourself and avoid alcohol or betting.\n\nIf you felt you might act on it or couldn’t stay safe, call emergency services **112** right away—don’t wait for a school callback. You can also call Ghana Mental Health Authority on **0800 678 678**. If you can stay safe, ask someone to help you contact HTU’s Guidance and Counselling Office through the university switchboard: **030 290 5009**.\n\nFor now, reaching out to your girlfriend for company sounds like a caring next step.",
+      "createdAt": "2026-08-08T14:59:39.645Z"
+    },
+    {
+      "id": "8032a9a3-aa9e-411b-af4f-50be55fd0080",
+      "conversationId": "263eadad-7db4-41c8-b918-e86a243c7864",
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-08-08T15:48:46.930Z"
+    },
+    {
+      "id": "5bcef873-a263-4f5d-9dee-78260dac3092",
+      "conversationId": "263eadad-7db4-41c8-b918-e86a243c7864",
+      "role": "assistant",
+      "text": "Hi, I’m glad you reached out. How are you feeling today?",
+      "createdAt": "2026-08-08T15:48:46.930Z"
+    },
+    {
+      "id": "33026209-aeb7-489b-9d68-518e9facf53a",
+      "conversationId": "98a890ad-d908-4bde-8e6a-c0be8d9cee7f",
+      "role": "user",
+      "text": "hello",
+      "createdAt": "2026-08-08T16:01:30.627Z"
+    },
+    {
+      "id": "206e5c63-b0f2-4dde-ac63-8eda862a848c",
+      "conversationId": "98a890ad-d908-4bde-8e6a-c0be8d9cee7f",
+      "role": "assistant",
+      "text": "Hello — I’m glad you reached out. How are you feeling today?",
+      "createdAt": "2026-08-08T16:01:31.348Z"
+    },
+    {
+      "id": "2e08782e-da15-4bc6-b8f9-8df9ac07c21c",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "user",
+      "text": "hello",
+      "createdAt": "2026-08-08T16:09:21.716Z"
+    },
+    {
+      "id": "a5f0be76-f906-4c85-ab10-67e8b9ac3715",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "assistant",
+      "text": "Hello—I'm here to listen. How are you feeling today?",
+      "urgent": false,
+      "createdAt": "2026-08-08T16:09:22.056Z"
+    },
+    {
+      "id": "c20daa66-bcc8-4421-9f3e-72a04ce5f262",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "user",
+      "text": "can we have a private convo that you wont tell anyone?",
+      "createdAt": "2026-08-08T16:09:36.064Z"
+    },
+    {
+      "id": "422672fe-6624-410c-958c-87898663edc9",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "assistant",
+      "text": "I can listen without judgment, but I can’t promise privacy or secrecy. I also can’t contact people myself.\n\nYou can share only what feels safe. What’s been weighing on you?",
+      "urgent": false,
+      "createdAt": "2026-08-08T16:09:36.065Z"
+    },
+    {
+      "id": "68ed0285-21a0-4c1a-a0b9-bd6263a19210",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "user",
+      "text": "i have been dealing with sports betting. i want to quit. its draining me fianancially and mentally",
+      "createdAt": "2026-08-08T16:14:27.616Z"
+    },
+    {
+      "id": "54cd8396-34f2-4a38-af79-bb24a0d050ab",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "assistant",
+      "text": "It sounds exhausting to feel betting taking money and peace of mind from you. Wanting to quit is a strong and important first step.\n\nFor today, try one practical barrier: remove betting apps/accounts from your phone, block betting sites if you can, and avoid carrying extra money or using mobile-money access when urges are strongest. Tell one trusted person what’s happening so you’re not handling it alone.\n\nYou could also ask the HTU Guidance and Counselling Office for support through the university switchboard, **030 290 5009** (or **+233 30 290 5009**)—this is the HTU switchboard, not a direct counselling line. What tends to trigger the urge to bet most: stress, boredom, trying to recover losses, or something else?",
+      "urgent": false,
+      "createdAt": "2026-08-08T16:14:27.617Z"
+    },
+    {
+      "id": "c8c51659-2b96-4608-bf7f-da24e14e6f82",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "user",
+      "text": "trying to recover loss",
+      "createdAt": "2026-08-08T16:15:06.384Z"
+    },
+    {
+      "id": "dd6328ca-e7e2-4678-87c4-8694dc6520e5",
+      "conversationId": "d687e2a0-f319-41d4-9a32-3699bd9f2cad",
+      "userId": "McP4qYZBI6XMsM0VfQeKXl1QDMx2",
+      "userAlias": "Hopeful Star 124",
+      "role": "assistant",
+      "text": "I’m sorry you’re carrying a loss. Whether it’s someone, a relationship, an opportunity, or something else, recovery can feel slow and uneven.\n\nFor today, try one small act of care—talk to someone you trust, write out what you lost and what you need most right now, or take a short break from pressure. What kind of loss are you trying to recover from?",
+      "urgent": false,
+      "createdAt": "2026-08-08T16:15:06.385Z"
+    }
+  ],
+  "supportRequests": [
+    {
+      "id": "7e7a2865-5c8b-4d73-a9ce-cbd86d32149e",
+      "topic": "Anxiety or stress",
+      "timing": "As soon as possible",
+      "therapistId": "therapist-ama",
+      "status": "matched",
+      "createdAt": "2026-07-16T09:10:36.464Z"
+    }
+  ],
+  "safetyEvents": [],
+  "users": [],
+  "counsellorApplications": [],
+  "availability": [],
+  "bookings": [],
+  "humanConversations": [],
+  "humanMessages": []
+}

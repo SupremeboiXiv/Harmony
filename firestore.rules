@@ -1,0 +1,97 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function profile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdmin() { return verified() && profile().role == 'admin'; }
+    function isCounsellor() { return verified() && profile().role in ['counsellor', 'senior_counsellor']; }
+    function conversation(conversationId) { return get(/databases/$(database)/documents/humanConversations/$(conversationId)).data; }
+    function isParticipant(conversationId) {
+      return verified() && (conversation(conversationId).studentId == request.auth.uid
+        || conversation(conversationId).counsellorId == request.auth.uid || isAdmin());
+    }
+
+    match /users/{userId} {
+      allow create: if verified() && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.role in ['student', 'applicant'];
+      allow read: if verified() && (request.auth.uid == userId || isAdmin());
+      allow update: if isAdmin()
+        || (verified() && request.auth.uid == userId
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.uid == resource.data.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /publicCounsellors/{userId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isCounsellor() && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['availabilityStatus']));
+    }
+
+    match /counsellorApplications/{applicationId} {
+      allow create: if verified() && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow read: if verified() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /aiConversations/{conversationId} {
+      allow create: if verified()
+        && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if verified()
+        && resource.data.userId == request.auth.uid;
+    }
+
+    match /aiMessages/{messageId} {
+      allow create: if verified()
+        && request.resource.data.userId == request.auth.uid;
+      allow read: if verified()
+        && resource.data.userId == request.auth.uid;
+      allow delete: if verified()
+        && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    match /availability/{slotId} {
+      allow read: if true;
+      allow create: if isCounsellor() && request.resource.data.counsellorId == request.auth.uid;
+      allow update: if isAdmin()
+        || (isCounsellor() && resource.data.counsellorId == request.auth.uid)
+        || (verified() && profile().role == 'student'
+          && resource.data.status == 'open' && request.resource.data.status == 'booked'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']));
+      allow delete: if isAdmin() || (isCounsellor() && resource.data.counsellorId == request.auth.uid);
+    }
+
+    match /bookings/{bookingId} {
+      allow create: if verified() && profile().role == 'student'
+        && request.resource.data.studentId == request.auth.uid;
+      allow read: if verified() && (resource.data.studentId == request.auth.uid
+        || resource.data.counsellorId == request.auth.uid || isAdmin());
+      allow update: if verified() && (resource.data.counsellorId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    match /humanConversations/{conversationId} {
+      allow create: if verified() && profile().role == 'student'
+        && request.resource.data.studentId == request.auth.uid;
+      allow read: if verified() && (resource.data.studentId == request.auth.uid
+        || resource.data.counsellorId == request.auth.uid || isAdmin());
+      allow update: if verified() && (resource.data.studentId == request.auth.uid
+        || resource.data.counsellorId == request.auth.uid || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    match /humanMessages/{messageId} {
+      allow read: if isParticipant(resource.data.conversationId);
+      allow create: if isParticipant(request.resource.data.conversationId)
+        && (request.resource.data.senderId == request.auth.uid || request.resource.data.senderId == 'system');
+      allow update, delete: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
