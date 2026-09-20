@@ -210,7 +210,7 @@ function App() {
       {view === 'auth' && <AuthScreen onProfile={setProfile} onDone={nextProfile => navigate(workspaceFor(nextProfile))} />}
       {view === 'counsellor' && <CounsellorWorkspace profile={profile} />}
       {view === 'admin' && <AdminReview />}
-      {view === 'inbox' && <SupportInbox profile={profile} onAuth={() => navigate('auth')} />}
+      {view === 'inbox' && <SupportInbox profile={profile} onAuth={() => navigate('auth')} onTherapist={() => navigate('therapist')} />}
 
       {view !== 'ai' && <footer>
         <div className="footer-brand"><span className="brand-mark small"><Icon name="heart" size={19}/></span><strong>harmony</strong></div>
@@ -330,18 +330,14 @@ function AIChat({ messages, message, setMessage, sendMessage, isReplying, profil
         {profile?.alias && <div className="chat-identity"><small>YOUR PRIVATE NAME</small><strong>{profile.alias}</strong></div>}
         <button className="new-chat-button" onClick={onNewChat}>+ New conversation</button>
         {profile && <div className="conversation-history"><small>RECENT CONVERSATIONS</small>{conversations.length === 0 && <span>No saved chats yet</span>}{conversations.map(item => <div key={item.id} className={`history-row ${item.id === conversationId ? 'active' : ''}`}>{renamingId === item.id ? <form onSubmit={saveRename}><input value={renameValue} onChange={event => setRenameValue(event.target.value)} maxLength="60" autoFocus aria-label="Conversation name"/><button type="submit" aria-label="Save conversation name">Save</button><button type="button" onClick={() => setRenamingId('')} aria-label="Cancel rename">Cancel</button></form> : <><button className="history-open" onClick={() => onOpenConversation(item.id)} title={item.title}><b>{item.title || 'Harmony conversation'}</b><time>{new Date(item.updatedAt).toLocaleDateString()}</time></button><div className="history-actions"><button onClick={() => beginRename(item)} aria-label={`Rename ${item.title || 'conversation'}`}>✎</button><button onClick={() => removeConversation(item.id)} aria-label={`Delete ${item.title || 'conversation'}`}>×</button></div></>}</div>)}{historyError && <span className="history-error">{historyError}</span>}</div>}
+        <details className="ai-guidance"><summary>AI guidance</summary><p>Harmony is guided to focus on emotional wellbeing, coping, relationships, difficult experiences, and finding human support. It does not diagnose, prescribe medication, answer unrelated trivia, or replace professional or emergency care.</p></details>
         <p>A private space to pause, reflect, and talk through whatever you’re carrying.</p>
         <div className="aside-note"><Icon name="lock" size={17}/><span><strong>Your privacy matters</strong>Conversations are kept secure and confidential.</span></div>
         <button onClick={onTherapist}><Icon name="users" size={18}/> Prefer a human therapist?</button>
       </aside>
-      <div className="chat-main" style={{ position: 'relative' }}>
+      <div className="ai-chat-main" style={{ position: 'relative' }}>
         <div className="chat-header"><div><strong>{profile?.alias ? `Chatting as ${profile.alias}` : 'Guest conversation'}</strong><span>{saveWarning || (profile ? 'Saved privately to your Harmony account' : 'This guest chat is not connected to an account')}</span></div><div className="chat-header-actions">{profile && <select className="mobile-history-select" value={conversationId || ''} onChange={event => event.target.value ? onOpenConversation(event.target.value) : onNewChat()} aria-label="Choose conversation"><option value="">New chat</option>{conversations.map(item => <option key={item.id} value={item.id}>{item.title || 'Harmony conversation'}</option>)}</select>}<button className="header-new-chat" onClick={onNewChat}>New</button><button className="clear-chat-button" onClick={onClearChat}>{conversationId ? 'Delete chat' : 'Clear'}</button></div></div>
-        <form className={`composer ${profile ? 'signed-in-composer' : ''}`} onSubmit={sendMessage}>
-          <textarea value={message} onChange={e => setMessage(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(e); }} placeholder="Type what’s on your mind..." aria-label="Your message" rows="1"/>
-          <button type="submit" aria-label="Send message"><Icon name="send" size={19}/></button>
-          <small>Campus support: HTU 030 290 5009. Immediate danger: call 112.</small>
-        </form>
-        <div className="messages" ref={messagesRef} aria-live="polite">
+        <div className="ai-messages" ref={messagesRef} aria-live="polite">
           {switchingConversation && <div className="conversation-loading" role="status"><span/><span/><span/><p>Opening conversation…</p></div>}
           <div className="day-label">TODAY</div>
           {messages.map((item, i) => <div key={i} className={`message-row ${item.from}`}>
@@ -351,6 +347,11 @@ function AIChat({ messages, message, setMessage, sendMessage, isReplying, profil
           {isReplying && <div className="message-row bot"><span className="tiny-avatar"><Icon name="heart" size={15}/></span><div className="bubble typing" aria-label="Harmony is responding"><i/><i/><i/></div></div>}
           <div ref={messagesEndRef} aria-hidden="true" />
         </div>
+        <form className="ai-composer" onSubmit={sendMessage}>
+          <textarea value={message} onChange={e => setMessage(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) sendMessage(e); }} placeholder="Type what's on your mind..." aria-label="Your message" rows="1"/>
+          <button type="submit" aria-label="Send message"><Icon name="send" size={19}/></button>
+          <small>Campus support: HTU 030 290 5009. Immediate danger: call 112.</small>
+        </form>
       </div>
     </section>
   </main>;
@@ -704,6 +705,7 @@ function CounsellorWorkspace({ profile }) {
   const [saved, setSaved] = useState('');
   const [slots, setSlots] = useState([]);
   const [publishing, setPublishing] = useState(false);
+  const [deletingSlot, setDeletingSlot] = useState('');
   const [loadingSlots, setLoadingSlots] = useState(true);
   const loadSlots = useCallback(async () => { try { setSlots(await apiRequest('/api/counsellor/availability')); } catch (caught) { setError(caught.message); } finally { setLoadingSlots(false); } }, []);
   useEffect(() => { loadSlots(); }, [loadSlots]);
@@ -713,10 +715,17 @@ function CounsellorWorkspace({ profile }) {
     catch (caught) { setError(caught.message); }
     finally { setPublishing(false); }
   };
-  return <main className="workspace-page"><section className="workspace-card"><div className="section-label">HTU COUNSELLOR PORTAL</div><h1>Availability &amp; sessions</h1><p>Publish appointment windows, respond to anonymous students, and escalate cases when senior support is needed.</p><form className="availability-form" onSubmit={addSlot}><label>Available from<input name="start" type="datetime-local" required disabled={publishing}/></label><label>Available until<input name="end" type="datetime-local" required disabled={publishing}/></label><button disabled={publishing}>{publishing ? 'Publishing…' : 'Publish availability'}</button></form>{error && <div className="form-error" role="alert">{error}</div>}{saved && <div className="form-notice" role="status">{saved}</div>}{loadingSlots ? <div className="workspace-notice" role="status">Loading availability…</div> : <div className="slot-strip">{slots.map(slot => <span key={slot.id} className={slot.status}><b>{new Date(slot.start).toLocaleDateString()}</b>{new Date(slot.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}<small>{slot.status}</small></span>)}</div>}<SupportInbox embedded profile={profile}/></section></main>;
+  const deleteSlot = async slot => {
+    if (slot.status !== 'open' || !window.confirm('Remove this availability slot? Students will no longer be able to book it.')) return;
+    setDeletingSlot(slot.id); setError(''); setSaved('');
+    try { await apiRequest(`/api/counsellor/availability/${slot.id}`, { method: 'DELETE' }); setSlots(current => current.filter(item => item.id !== slot.id)); setSaved('Availability slot removed.'); }
+    catch (caught) { setError(caught.message); }
+    finally { setDeletingSlot(''); }
+  };
+  return <main className="workspace-page"><section className="workspace-card"><div className="section-label">HTU COUNSELLOR PORTAL</div><h1>Availability &amp; sessions</h1><p>Publish appointment windows, respond to anonymous students, and escalate cases when senior support is needed.</p><form className="availability-form" onSubmit={addSlot}><label>Available from<input name="start" type="datetime-local" required disabled={publishing}/></label><label>Available until<input name="end" type="datetime-local" required disabled={publishing}/></label><button disabled={publishing}>{publishing ? 'Publishing…' : 'Publish availability'}</button></form>{error && <div className="form-error" role="alert">{error}</div>}{saved && <div className="form-notice" role="status">{saved}</div>}{loadingSlots ? <div className="workspace-notice" role="status">Loading availability…</div> : <div className="slot-strip">{slots.map(slot => <span key={slot.id} className={slot.status}><b>{new Date(slot.start).toLocaleDateString()}</b>{new Date(slot.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}<small>{slot.status}</small>{slot.status === 'open' && <button type="button" className="slot-delete" onClick={() => deleteSlot(slot)} disabled={deletingSlot === slot.id} aria-label={`Remove availability on ${new Date(slot.start).toLocaleDateString()}`}>{deletingSlot === slot.id ? 'Removing…' : 'Remove'}</button>}</span>)}</div>}<SupportInbox embedded profile={profile}/></section></main>;
 }
 
-function SupportInbox({ profile, onAuth, embedded = false }) {
+function SupportInbox({ profile, onAuth, onTherapist, embedded = false }) {
   const [conversations, setConversations] = useState([]);
   const [activeId, setActiveId] = useState('');
   const [messages, setMessages] = useState([]);
@@ -727,26 +736,70 @@ function SupportInbox({ profile, onAuth, embedded = false }) {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [error, setError] = useState('');
   const [recording, setRecording] = useState(false);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [sendingVoice, setSendingVoice] = useState(false);
   const recorderRef = useRef(null);
   const chunksRef = useRef([]);
   const messagesPaneRef = useRef(null);
+  const shouldAutoScrollRef = useRef(true);
+  const updateAutoScrollPreference = useCallback(() => {
+    const pane = messagesPaneRef.current;
+    if (!pane) {
+      shouldAutoScrollRef.current = true;
+      return;
+    }
+    shouldAutoScrollRef.current = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 90;
+  }, []);
   const loadConversations = useCallback(async () => { try { const result = await apiRequest('/api/conversations'); setConversations(result); setActiveId(current => current || result[0]?.id || ''); } catch (caught) { setError(caught.message); } finally { setLoadingThreads(false); } }, []);
-  const loadMessages = useCallback(async idValue => { if (!idValue) return; const pane = messagesPaneRef.current; const keepAtBottom = !pane || pane.scrollHeight - pane.scrollTop - pane.clientHeight < 90; try { setMessages(await apiRequest(`/api/conversations/${idValue}/messages`)); if (keepAtBottom) requestAnimationFrame(() => { const currentPane = messagesPaneRef.current; if (currentPane) currentPane.scrollTop = currentPane.scrollHeight; }); } catch (caught) { setError(caught.message); } finally { setLoadingMessages(false); } }, []);
+  const loadMessages = useCallback(async idValue => {
+    if (!idValue) return;
+    const keepAtBottom = shouldAutoScrollRef.current;
+    try {
+      setMessages(await apiRequest(`/api/conversations/${idValue}/messages`));
+      if (keepAtBottom) {
+        requestAnimationFrame(() => {
+          const currentPane = messagesPaneRef.current;
+          if (currentPane) currentPane.scrollTop = currentPane.scrollHeight;
+        });
+      }
+    } catch (caught) {
+      setError(caught.message);
+    } finally {
+      setLoadingMessages(false);
+    }
+  }, []);
   useEffect(() => { if (!auth?.currentUser) return undefined; loadConversations(); const timer = setInterval(loadConversations, 5000); return () => clearInterval(timer); }, [loadConversations]);
   useEffect(() => { setMessages([]); setPendingMessages([]); setLoadingMessages(Boolean(activeId)); loadMessages(activeId); const timer = setInterval(() => loadMessages(activeId), 2500); return () => clearInterval(timer); }, [activeId, loadMessages]);
   const send = async payload => { if (!activeId) return false; setError(''); try { await apiRequest(`/api/conversations/${activeId}/messages`, { method: 'POST', body: JSON.stringify(payload) }); await Promise.all([loadMessages(activeId), loadConversations()]); return true; } catch (caught) { setError(caught.message); return false; } };
-  const sendText = async event => { event.preventDefault(); const textValue = draft.trim(); if (!textValue || sending || !activeId) return; const temporaryId = `pending-${Date.now()}`; setDraft(''); setSending(true); setError(''); setPendingMessages(current => [...current, { id: temporaryId, senderId: auth.currentUser.uid, senderName: profile?.publicName || profile?.alias || 'You', type: 'text', text: textValue, createdAt: new Date().toISOString(), pending: true }]); requestAnimationFrame(() => { const pane = messagesPaneRef.current; if (pane) pane.scrollTop = pane.scrollHeight; }); try { await apiRequest(`/api/conversations/${activeId}/messages`, { method: 'POST', body: JSON.stringify({ text: textValue }) }); const refreshedMessages = await apiRequest(`/api/conversations/${activeId}/messages`); setMessages(refreshedMessages); setPendingMessages(current => current.filter(item => item.id !== temporaryId)); await loadConversations(); requestAnimationFrame(() => { const pane = messagesPaneRef.current; if (pane) pane.scrollTop = pane.scrollHeight; }); } catch (caught) { setPendingMessages(current => current.filter(item => item.id !== temporaryId)); setDraft(current => current || textValue); setError(caught.message); } finally { setSending(false); } };
+  const sendText = async event => { event.preventDefault(); const textValue = draft.trim(); if (!textValue || sending || !activeId) return; const temporaryId = `pending-${Date.now()}`; setDraft(''); setSending(true); setError(''); shouldAutoScrollRef.current = true; setPendingMessages(current => [...current, { id: temporaryId, senderId: auth.currentUser.uid, senderName: profile?.publicName || profile?.alias || 'You', type: 'text', text: textValue, createdAt: new Date().toISOString(), pending: true }]); requestAnimationFrame(() => { const pane = messagesPaneRef.current; if (pane) pane.scrollTop = pane.scrollHeight; }); try { await apiRequest(`/api/conversations/${activeId}/messages`, { method: 'POST', body: JSON.stringify({ text: textValue }) }); const refreshedMessages = await apiRequest(`/api/conversations/${activeId}/messages`); setMessages(refreshedMessages); setPendingMessages(current => current.filter(item => item.id !== temporaryId)); await loadConversations(); requestAnimationFrame(() => { const pane = messagesPaneRef.current; if (pane) pane.scrollTop = pane.scrollHeight; }); } catch (caught) { setPendingMessages(current => current.filter(item => item.id !== temporaryId)); setDraft(current => current || textValue); setError(caught.message); } finally { setSending(false); } };
   const toggleRecording = async () => {
-    if (recording) { recorderRef.current?.stop(); setRecording(false); return; }
+    if (recording) { recorderRef.current?.stop(); return; }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const recorder = new MediaRecorder(stream); chunksRef.current = []; recorderRef.current = recorder;
       recorder.ondataavailable = event => { if (event.data.size) chunksRef.current.push(event.data); };
-      recorder.onstop = () => { const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' }); stream.getTracks().forEach(track => track.stop()); const reader = new FileReader(); reader.onloadend = () => send({ audioData: reader.result }); reader.readAsDataURL(blob); };
-      recorder.start(); setRecording(true);
+      recorder.onstop = () => {
+        setRecording(false); setRecordingSeconds(0); stream.getTracks().forEach(track => track.stop());
+        const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' });
+        if (!blob.size) return;
+        const reader = new FileReader();
+        reader.onloadend = async () => { setSendingVoice(true); await send({ audioData: reader.result }); setSendingVoice(false); };
+        reader.readAsDataURL(blob);
+      };
+      recorder.start(); setRecordingSeconds(0); setRecording(true);
     } catch { setError('Microphone access was not granted or is unavailable in this browser.'); }
   };
+  useEffect(() => {
+    if (!recording) return undefined;
+    const timer = setInterval(() => setRecordingSeconds(current => current + 1), 1000);
+    return () => clearInterval(timer);
+  }, [recording]);
   const escalate = async () => { try { await apiRequest(`/api/conversations/${activeId}/escalate`, { method: 'POST', body: '{}' }); await loadConversations(); await loadMessages(activeId); } catch (caught) { setError(caught.message); } };
+  const endSession = async () => {
+    if (!activeId || !window.confirm('End this counselling session? The conversation will become read-only.')) return;
+    try { await apiRequest(`/api/conversations/${activeId}/end`, { method: 'POST', body: '{}' }); await loadConversations(); await loadMessages(activeId); }
+    catch (caught) { setError(caught.message); }
+  };
   if (!auth?.currentUser && !embedded) return <main className="workspace-page"><section className="workspace-card"><div className="workspace-empty"><Icon name="lock"/><h2>Sign in to see your messages</h2><button onClick={onAuth}>Sign in</button></div></section></main>;
   const active = conversations.find(item => item.id === activeId);
   const visibleMessages = [...messages, ...pendingMessages.filter(pending => !messages.some(message => message.senderId === pending.senderId && message.text === pending.text && Math.abs(new Date(message.createdAt) - new Date(pending.createdAt)) < 30000))];
@@ -756,9 +809,9 @@ function SupportInbox({ profile, onAuth, embedded = false }) {
       {!loadingThreads && conversations.length === 0 && <div className="inbox-status">No booked conversations yet.</div>}
       {conversations.map(thread => <button key={thread.id} className={activeId === thread.id ? 'active' : ''} onClick={() => setActiveId(thread.id)}><span className="thread-avatar"><Icon name="users" size={18}/></span><span><b>{profile?.role === 'student' ? thread.booking?.counsellorName : thread.booking?.studentAlias}</b><small>{thread.latestMessage?.type === 'audio' ? 'Voice note' : thread.latestMessage?.text || thread.booking?.topic}</small></span><time>{thread.latestMessage ? new Date(thread.latestMessage.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''}</time></button>)}
     </aside>
-    <section className="human-chat"><header><div><strong>{active?.booking?.topic || 'Select a conversation'}</strong><small>{active?.status || ''}</small></div>{profile?.role === 'counsellor' && activeId && <button className="escalate-button" onClick={escalate}>Escalate to senior</button>}</header>
-      <div className="human-messages" ref={messagesPaneRef}>{loadingMessages && visibleMessages.length === 0 && <div className="inbox-status" role="status">Loading messages…</div>}{visibleMessages.map(message => <div key={message.id} className={`human-message ${message.senderId === auth?.currentUser?.uid ? 'mine' : ''} ${message.type === 'system' ? 'system' : ''} ${message.pending ? 'pending' : ''}`}><small>{message.senderName}</small>{message.type === 'audio' ? <audio controls src={message.audioData}/> : <p>{message.text}</p>}<time>{message.pending ? 'Sending…' : new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></div>)}</div>
-      <form className="human-composer" onSubmit={sendText}><button type="button" className={recording ? 'recording' : ''} onClick={toggleRecording} disabled={sending || !activeId} aria-label={recording ? 'Stop recording' : 'Record voice note'}>{recording ? '■' : '🎤'}</button><input name="message" value={draft} onChange={event => setDraft(event.target.value)} placeholder={!activeId ? 'Select a conversation to begin' : sending ? 'Sending… you can keep typing' : 'Type a message'} autoComplete="off" disabled={!activeId}/><button type="submit" disabled={!activeId || sending || !draft.trim()} aria-label={sending ? 'Sending message' : 'Send message'}>{sending ? <span className="button-spinner"/> : <Icon name="send" size={18}/>}</button></form>
+    <section className="human-chat"><header><div><strong>{active?.booking?.topic || 'Select a conversation'}</strong><small>{active?.status || ''}</small></div>{['counsellor', 'senior_counsellor'].includes(profile?.role) && activeId && active?.status !== 'closed' && <>{profile?.role === 'counsellor' && <button className="escalate-button" onClick={escalate}>Escalate to senior</button>}<button className="escalate-button" onClick={endSession}>End session</button></>}</header>
+      <div className="human-messages" ref={messagesPaneRef} onScroll={updateAutoScrollPreference}>{loadingMessages && visibleMessages.length === 0 && <div className="inbox-status" role="status">Loading messages…</div>}{visibleMessages.map(message => <div key={message.id} className={`human-message ${message.senderId === auth?.currentUser?.uid ? 'mine' : ''} ${message.type === 'system' ? 'system' : ''} ${message.pending ? 'pending' : ''}`}><small>{message.senderName}</small>{message.type === 'audio' ? <audio controls src={message.audioData}/> : <p>{message.text}</p>}<time>{message.pending ? 'Sending…' : new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></div>)}{profile?.role === 'student' && active?.status === 'closed' && onTherapist && <div className="follow-up-card"><strong>This session has ended</strong><span>Need more support? Book a new session to continue the conversation.</span><button onClick={onTherapist}>Book a follow-up session</button></div>}</div>
+      <form className="human-composer" onSubmit={sendText}>{(recording || sendingVoice) && <div className={`voice-status ${recording ? 'is-recording' : 'is-sending'}`} role="status"><span className="voice-dot"/>{recording ? <><strong>Recording</strong><time>{String(Math.floor(recordingSeconds / 60)).padStart(2, '0')}:{String(recordingSeconds % 60).padStart(2, '0')}</time><small>Tap the microphone button to stop</small></> : <strong>Sending voice note…</strong>}</div>}<button type="button" className={recording ? 'recording' : ''} onClick={toggleRecording} disabled={sending || sendingVoice || !activeId || active?.status === 'closed'} aria-label={recording ? 'Stop recording' : 'Record voice note'}>{recording ? '■' : '🎤'}</button><input name="message" value={draft} onChange={event => setDraft(event.target.value)} placeholder={!activeId ? 'Select a conversation to begin' : active?.status === 'closed' ? 'Session ended' : sendingVoice ? 'Sending voice note…' : sending ? 'Sending… you can keep typing' : 'Type a message'} autoComplete="off" disabled={!activeId || sendingVoice || active?.status === 'closed'}/><button type="submit" disabled={!activeId || active?.status === 'closed' || sendingVoice || sending || !draft.trim()} aria-label={sending ? 'Sending message' : 'Send message'}>{sending ? <span className="button-spinner"/> : <Icon name="send" size={18}/>}</button></form>
       {error && <div className="chat-error" role="alert">{error}</div>}
     </section>
   </div>;

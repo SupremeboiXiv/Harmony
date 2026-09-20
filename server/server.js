@@ -428,6 +428,25 @@ async function api(req, res, url) {
     }
     return json(res, 201, savedSlot);
   }
+  const availabilityDeleteMatch = url.pathname.match(/^\/api\/counsellor\/availability\/([^/]+)$/);
+  if (availabilityDeleteMatch && req.method === 'DELETE') {
+    const { user } = await requireProfile(req, ['counsellor', 'senior_counsellor']);
+    const slot = await firestore.getDocument(req, 'availability', availabilityDeleteMatch[1]);
+    if (!slot || slot.counsellorId !== user.uid) return json(res, 404, { error: 'Availability slot not found.' });
+    if (slot.status !== 'open') return json(res, 409, { error: 'Booked availability cannot be deleted.' });
+    await firestore.deleteDocument(req, 'availability', slot.id);
+    const remainingSlots = await firestore.listDocuments(req, 'availability');
+    if (!remainingSlots.some(item => item.counsellorId === user.uid && item.status === 'open' && new Date(item.start) > new Date())) {
+      const { id: ignoredUserId, email: ignoredUserEmail, ...storedUser } = user;
+      await firestore.setDocument(req, 'users', user.uid, { ...storedUser, availabilityStatus: 'offline' });
+      const publicProfile = await firestore.getDocument(req, 'publicCounsellors', user.uid);
+      if (publicProfile) {
+        const { id: ignoredPublicId, ...storedPublicProfile } = publicProfile;
+        await firestore.setDocument(req, 'publicCounsellors', user.uid, { ...storedPublicProfile, availabilityStatus: 'offline' });
+      }
+    }
+    return json(res, 200, { id: slot.id, deleted: true });
+  }
   if (req.method === 'GET' && url.pathname === '/api/bookings') {
     const { user } = await requireProfile(req);
     const mine = user.role === 'admin' ? await firestore.listDocuments(req, 'bookings') : await firestore.queryDocuments(req, 'bookings', user.role === 'student' ? 'studentId' : 'counsellorId', user.uid);
@@ -459,7 +478,8 @@ async function api(req, res, url) {
   if (req.method === 'GET' && url.pathname === '/api/conversations') {
     const { user } = await requireProfile(req);
     const allConversations = user.role === 'admin' ? await firestore.listDocuments(req, 'humanConversations') : await firestore.queryDocuments(req, 'humanConversations', user.role === 'student' ? 'studentId' : 'counsellorId', user.uid);
-    const conversations = await Promise.all(allConversations.map(async item => {
+    const visibleConversations = allConversations.filter(item => user.role === 'student' || !item.counsellorArchivedAt);
+    const conversations = await Promise.all(visibleConversations.map(async item => {
       const booking = await firestore.getDocument(req, 'bookings', item.bookingId);
       const messages = await firestore.queryDocuments(req, 'humanMessages', 'conversationId', item.id);
       const latest = messages.sort((a, b) => a.createdAt.localeCompare(b.createdAt)).at(-1);
@@ -522,6 +542,36 @@ async function api(req, res, url) {
     await firestore.addDocument(req, 'humanMessages', { conversationId: conversation.id, senderId: 'system', senderName: 'Harmony', type: 'system', text: senior ? `This case has been escalated to senior counsellor ${senior.publicName}.` : 'A senior counsellor has been requested. The HTU counselling lead will assign one.', createdAt: now() });
     conversation.updatedAt = now();
     return json(res, 200, await firestore.setDocument(req, 'humanConversations', conversation.id, conversation));
+  }
+  const endSessionMatch = url.pathname.match(/^\/api\/conversations\/([^/]+)\/end$/);
+  if (endSessionMatch && req.method === 'POST') {
+    const { user } = await requireProfile(req, ['counsellor', 'senior_counsellor']);
+    const conversation = await firestore.getDocument(req, 'humanConversations', endSessionMatch[1]);
+    if (!conversation || conversation.counsellorId !== user.uid) return json(res, 404, { error: 'Conversation not found.' });
+    if (conversation.status === 'closed') return json(res, 409, { error: 'This session has already ended.' });
+    const endedAt = now();
+    conversation.status = 'closed';
+    conversation.endedAt = endedAt;
+    conversation.endedBy = user.uid;
+    conversation.updatedAt = endedAt;
+    const booking = await firestore.getDocument(req, 'bookings', conversation.bookingId);
+    if (booking) {
+      booking.status = 'completed';
+      booking.endedAt = endedAt;
+      await firestore.setDocument(req, 'bookings', booking.id, booking);
+    }
+    await firestore.addDocument(req, 'humanMessages', { conversationId: conversation.id, senderId: 'system', senderName: 'Harmony', type: 'system', text: 'This counselling session has ended. You can no longer send messages in this conversation.', createdAt: endedAt });
+    return json(res, 200, await firestore.setDocument(req, 'humanConversations', conversation.id, conversation));
+  }
+  const conversationDeleteMatch = url.pathname.match(/^\/api\/conversations\/([^/]+)$/);
+  if (conversationDeleteMatch && req.method === 'DELETE') {
+    const { user } = await requireProfile(req, ['counsellor', 'senior_counsellor']);
+    const conversation = await firestore.getDocument(req, 'humanConversations', conversationDeleteMatch[1]);
+    if (!conversation || conversation.counsellorId !== user.uid) return json(res, 404, { error: 'Conversation not found.' });
+    if (conversation.status !== 'closed') return json(res, 409, { error: 'Only ended sessions can be removed.' });
+    conversation.counsellorArchivedAt = now();
+    await firestore.setDocument(req, 'humanConversations', conversation.id, conversation);
+    return json(res, 200, { id: conversation.id, deleted: true });
   }
   return false;
 }

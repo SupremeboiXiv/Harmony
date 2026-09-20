@@ -21,6 +21,7 @@
     "api": "node server/server.js",
     "serve": "node server/server.js",
     "build": "react-scripts build",
+    "pdf": "node scripts/build_pdf.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

@@ -411,6 +411,139 @@
       "text": "I’m sorry you’re carrying a loss. Whether it’s someone, a relationship, an opportunity, or something else, recovery can feel slow and uneven.\n\nFor today, try one small act of care—talk to someone you trust, write out what you lost and what you need most right now, or take a short break from pressure. What kind of loss are you trying to recover from?",
       "urgent": false,
       "createdAt": "2026-08-08T16:15:06.385Z"
+    },
+    {
+      "id": "ac7ee171-a535-46c0-a1f3-24698ce3450f",
+      "conversationId": "38406a1d-d598-41da-8202-0fba2b1b1280",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "hi",
+      "createdAt": "2026-08-20T10:37:36.066Z"
+    },
+    {
+      "id": "b3ccf6f6-8b0a-49b9-befa-ac6fddca2e2c",
+      "conversationId": "38406a1d-d598-41da-8202-0fba2b1b1280",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "Hi, I’m glad you reached out. How are you feeling today?",
+      "urgent": false,
+      "createdAt": "2026-08-20T10:37:36.067Z"
+    },
+    {
+      "id": "ab0b6114-963c-4863-bf2c-e65e335bf928",
+      "conversationId": "38406a1d-d598-41da-8202-0fba2b1b1280",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "im broke and dont have money. i feel sad. list the 10 things i can do not to feel sad and bored please",
+      "createdAt": "2026-08-20T10:38:09.651Z"
+    },
+    {
+      "id": "3bf2bdc6-5552-4fe9-a60a-201519d5c72a",
+      "conversationId": "38406a1d-d598-41da-8202-0fba2b1b1280",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "Being broke can feel heavy and isolating. Here are 10 free things that may ease the sadness or boredom a little:\n\n1. Take a short walk outside or around campus.  \n2. Message or sit with a friend or family member.  \n3. Listen to music you already have and make a calming playlist.  \n4. Write down what’s worrying you, without judging it.  \n5. Do a simple stretch, dance, or bodyweight exercise.  \n6. Read notes, a free article, or revisit a book you own.  \n7. Help someone nearby with a small task.  \n8. Try slow breathing: inhale for 4, exhale for 6, for two minutes.  \n9. Tidy one small area—your bag, desk, or corner of your room.  \n10. Make a no-cost plan for tomorrow with one achievable task.\n\nYou don’t have to solve the money problem all at once; choose just one thing for the next 10 minutes. Which one feels most doable right now?",
+      "urgent": false,
+      "createdAt": "2026-08-20T10:38:09.652Z"
+    },
+    {
+      "id": "29c1e5b4-8f84-4069-88b9-3fccd93ededc",
+      "conversationId": "92d957dd-d4f6-475c-a893-7dbdf8d777d3",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "how do i deal with mental health?",
+      "createdAt": "2026-08-24T20:38:17.052Z"
+    },
+    {
+      "id": "12ee10ff-24cd-4edc-8d3d-dfed19b200f4",
+      "conversationId": "92d957dd-d4f6-475c-a893-7dbdf8d777d3",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "Mental health can feel overwhelming, but you don’t have to solve everything at once. Start with one small support step today: tell someone you trust how you’ve been feeling, or write down what has been hardest lately.\n\nBasic routines—sleep, regular meals, movement, time away from pressure, and talking rather than carrying it alone—can help, but ongoing distress deserves human support. You can contact HTU’s Guidance and Counselling Office through the university switchboard, 030 290 5009, and ask to be connected.\n\nWhat has been weighing on you most recently?",
+      "urgent": false,
+      "createdAt": "2026-08-24T20:38:17.053Z"
+    },
+    {
+      "id": "c4754462-bcd6-419c-bb1b-f52a012657c6",
+      "conversationId": "92d957dd-d4f6-475c-a893-7dbdf8d777d3",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "give me 20 reasons why i should be happy.explain 10 of the,m",
+      "createdAt": "2026-08-24T20:38:55.192Z"
+    },
+    {
+      "id": "cb3ce161-d5cd-40ea-998e-967361a4b5cd",
+      "conversationId": "92d957dd-d4f6-475c-a893-7dbdf8d777d3",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "You deserve moments of happiness, even when life feels difficult. Here are 20 possible reasons:\n\n1. You have made it through every hard day so far.  \n2. Your feelings matter.  \n3. Small improvements are still progress.  \n4. You can learn and grow.  \n5. Someone may care about you more than you realise.  \n6. Your future is not decided by today’s struggles.  \n7. Rest is allowed.  \n8. You can enjoy simple things—a song, food, sunlight, laughter.  \n9. You have strengths, even if they feel hidden right now.  \n10. You can ask for help.  \n11. You can start again after mistakes.  \n12. Your presence can matter to others.  \n13. You are more than your grades or achievements.  \n14. There are new people and opportunities ahead.  \n15. You have survived disappointments before.  \n16. You deserve kindness, including from yourself.  \n17. You can create meaningful memories.  \n18. Difficult feelings can change over time.  \n19. Your story is still unfolding.  \n20. Happiness does not need a perfect life.\n\nHere are 10 explained:\n\n- **You made it through hard days:** Past pain shows you have endurance, even if you did not feel strong at the time.  \n- **Your feelings matter:** Feeling low does not make you a burden; it is a sign you deserve care.  \n- **Small progress counts:** Getting out of bed, attending class, or sending one message can be meaningful steps.  \n- **Your future isn’t fixed:** A bad week, semester, or relationship does not define your whole life.  \n- **Rest is allowed:** You do not have to earn rest by being productive enough.  \n- **Simple joys are real:** Tiny pleasant moments can give your mind a break and gradually add up.  \n- **You can ask for help:** Support from a friend, family member, or counsellor can make a heavy load",
+      "urgent": false,
+      "createdAt": "2026-08-24T20:38:55.193Z"
+    },
+    {
+      "id": "15653961-b1fc-44df-a2f4-a7a281dbf402",
+      "conversationId": "2d838240-05bb-4522-89fb-3b148431b4ff",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "Hello I think m getting depressed. can we talk about it? i need help",
+      "createdAt": "2026-08-28T14:34:04.805Z"
+    },
+    {
+      "id": "3068d022-221f-4419-a8e5-76a83894f847",
+      "conversationId": "2d838240-05bb-4522-89fb-3b148431b4ff",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "I’m glad you reached out. Feeling like you may be slipping into depression can be heavy and isolating, and we can talk through what’s been happening.\n\nWhat have you been noticing lately—low mood, tiredness, loss of interest, trouble sleeping, or something else?",
+      "urgent": false,
+      "createdAt": "2026-08-28T14:34:04.806Z"
+    },
+    {
+      "id": "670116ec-94e7-4e11-856b-c93c08392bfc",
+      "conversationId": "2d838240-05bb-4522-89fb-3b148431b4ff",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "i find it difficult to sleep. Im always lost in thoughts. will i make it in future?",
+      "createdAt": "2026-08-28T14:34:40.116Z"
+    },
+    {
+      "id": "131d8437-b69e-46a7-9c5d-f3082717243a",
+      "conversationId": "2d838240-05bb-4522-89fb-3b148431b4ff",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "It sounds exhausting to lie awake with your mind racing about the future. Worry can make everything feel uncertain, but you don’t have to solve your whole future tonight.\n\nFor now, try a small reset: write the thoughts down, then tell yourself you can return to them tomorrow. Put your phone aside, take a few slow breaths, and focus on resting rather than forcing sleep.\n\nHave these worries been making you feel hopeless or like you might harm yourself?",
+      "urgent": false,
+      "createdAt": "2026-08-28T14:34:40.117Z"
+    },
+    {
+      "id": "98f2a466-ecb6-48ac-b43d-c5724e13db53",
+      "conversationId": "2d838240-05bb-4522-89fb-3b148431b4ff",
+      "userId": null,
+      "userAlias": null,
+      "role": "user",
+      "text": "or i dont think i want to harm myself. its just affecting me academicallly. im failing my courses",
+      "createdAt": "2026-08-28T14:35:42.754Z"
+    },
+    {
+      "id": "f84f159a-8623-4408-b07d-b5d7dff6f3b7",
+      "conversationId": "2d838240-05bb-4522-89fb-3b148431b4ff",
+      "userId": null,
+      "userAlias": null,
+      "role": "assistant",
+      "text": "I’m relieved you’re not feeling like harming yourself. Failing courses while exhausted and worried can feel frightening, but it doesn’t mean your future is over or that you’re incapable.\n\nChoose one small step today: contact a lecturer, academic adviser, or trusted classmate to discuss what you’re struggling with and what support or catch-up plan is possible. For the sleep and constant thoughts, you could also ask the HTU switchboard on **030 290 5009** to connect you with the Guidance and Counselling Office—this is the university switchboard, not a direct counselling line.\n\nWhich course or deadline is weighing on you most right now?",
+      "urgent": false,
+      "createdAt": "2026-08-28T14:35:42.755Z"
     }
   ],
   "supportRequests": [
